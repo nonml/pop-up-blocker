@@ -1,0 +1,8 @@
+this is not a domain
+!!!
+-leading-hyphen.test
+1.2.3.4
+under_score.test
+single
+bad..double.test
+ok.example.test

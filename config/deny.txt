@@ -1,0 +1,2 @@
+# Repo default deny list. One domain per line. Blocking a domain also blocks its subdomains.
+# User overrides live in %ProgramData%\PopBlock\lists\deny.txt.

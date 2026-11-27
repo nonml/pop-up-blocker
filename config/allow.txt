@@ -1,0 +1,2 @@
+# Repo default allow list. One domain per line. Allowing a domain also allows its subdomains.
+# User overrides live in %ProgramData%\PopBlock\lists\allow.txt.

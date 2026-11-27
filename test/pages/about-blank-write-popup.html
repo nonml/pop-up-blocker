@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>about:blank popup</title>
+  </head>
+  <body>
+    <h1>about:blank pop-up written by the page</h1>
+    <p><b>Expected:</b> a blank window is opened and filled by script. PopBlock keeps focus here and shows the prompt in its own window (category ad).</p>
+    <script>
+      setTimeout(() => {
+        const w = window.open('about:blank', '_blank', 'width=500,height=400');
+        if (w) {
+          w.document.write('<h1>AD WRITTEN BY SCRIPT</h1>');
+          w.document.close();
+        }
+      }, 300);
+    </script>
+  </body>
+</html>

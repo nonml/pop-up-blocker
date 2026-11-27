@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Notification spam test page</title>
+  </head>
+  <body>
+    <!--
+      Manual test for Phase 5. Click the button. Expected: no Edge permission prompt appears, the
+      page's requestPermission result is "denied", and the PopBlock log shows an auto-deny entry.
+    -->
+    <h1>Notification spam test</h1>
+    <button id="ask">Allow notifications</button>
+    <p id="result">Not asked yet.</p>
+    <script>
+      document.getElementById('ask').addEventListener('click', async () => {
+        const result = await Notification.requestPermission();
+        document.getElementById('result').textContent = `requestPermission() returned: ${result}`;
+      });
+    </script>
+  </body>
+</html>

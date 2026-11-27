@@ -1,0 +1,14 @@
+#popup {
+  width: 20rem;
+  padding: 0.75rem 1rem;
+}
+
+h2 {
+  font-size: 1rem;
+  margin: 0.75rem 0 0.25rem;
+}
+
+#decisions {
+  padding-left: 1.1rem;
+  margin: 0;
+}

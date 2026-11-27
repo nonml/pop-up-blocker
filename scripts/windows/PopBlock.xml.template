@@ -1,0 +1,18 @@
+<service>
+  <id>PopBlock</id>
+  <name>PopBlock DNS sinkhole</name>
+  <description>Local DNS sinkhole that blocks ad, tracker and malware domains. Listens on 127.0.0.1 only.</description>
+  <executable>{{NODE}}</executable>
+  <arguments>"{{REPO}}\packages\sinkhole\dist\main.js" --config "{{CONFIG}}"</arguments>
+  <workingdirectory>{{REPO}}</workingdirectory>
+  <startmode>Automatic</startmode>
+  <onfailure action="restart" delay="5 sec" />
+  <onfailure action="restart" delay="5 sec" />
+  <onfailure action="restart" delay="30 sec" />
+  <resetfailure>1 hour</resetfailure>
+  <logpath>{{LOGS}}</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>7</keepFiles>
+  </log>
+</service>

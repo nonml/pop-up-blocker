@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pop-under on any click</title>
+  </head>
+  <body>
+    <h1>Pop-under on any click</h1>
+    <p><b>Expected:</b> the first click anywhere opens an ad window, so PopBlock shows the prompt (category ad). The ad must not load until you choose Allow.</p>
+    <p>Click anywhere on this page.</p>
+    <script>
+      document.addEventListener('click', () => window.open('http://127.0.0.1:8081/landing.html', '_blank'), { once: true });
+    </script>
+  </body>
+</html>

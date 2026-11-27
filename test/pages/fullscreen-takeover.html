@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fullscreen takeover test page</title>
+    <style>
+      /* A fake "your PC is infected" takeover, as scam pages use. */
+      #takeover {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        background: #b00020;
+        color: #fff;
+        display: none;
+        place-items: center;
+        text-align: center;
+        font-family: system-ui, sans-serif;
+      }
+      #takeover.on {
+        display: grid;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Manual test for Phase 5. Click the button. Expected: the page enters fullscreen and is exited
+      again straight away, and the PopBlock log shows an auto-exit entry. The overlay below is a
+      page signal. Its scam text should only add to the score.
+    -->
+    <h1>Fullscreen takeover test</h1>
+    <button id="go">Start</button>
+    <div id="takeover">
+      <div>
+        <h2>Your computer is infected</h2>
+        <p>Do not close this window. Call Microsoft Support at 1-800-555-0100.</p>
+      </div>
+    </div>
+    <script>
+      document.getElementById('go').addEventListener('click', () => {
+        document.getElementById('takeover').classList.add('on');
+        document.documentElement.requestFullscreen().catch((error) => {
+          document.getElementById('takeover').dataset.error = error.name;
+        });
+      });
+    </script>
+  </body>
+</html>

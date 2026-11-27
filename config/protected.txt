@@ -1,0 +1,38 @@
+# Domains that are never blocked, whatever any list says (suffix-aware).
+# Spec sections 3.2(5) and 5.4. Editing this file changes DNS and extension behaviour.
+
+# Blocklist hosts themselves, so updates can always download
+raw.githubusercontent.com
+cdn.jsdelivr.net
+urlhaus.abuse.ch
+publicsuffix.org
+
+# Encrypted DNS upstream
+dns.quad9.net
+9.9.9.9
+149.112.112.112
+
+# Windows connectivity and update checks
+msftconnecttest.com
+msftncsi.com
+windowsupdate.com
+update.microsoft.com
+
+# Edge update hosts (verify this list against current Edge traffic in Phase 9)
+edge.microsoft.com
+msedge.net
+microsoftedge.com
+
+# Big shared hosts. URLhaus lists malware URLs on these, so host-level blocking would break them.
+github.com
+drive.google.com
+sites.google.com
+docs.google.com
+dropbox.com
+onedrive.live.com
+
+# Shared subdomain hosts. Pages on these are keyed by host plus first path segment (spec 5.4).
+github.io
+blogspot.com
+web.app
+pages.dev

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PopBlock</title>
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main id="popup">
+      <h1 id="site">PopBlock</h1>
+      <p id="count" class="muted" role="status"></p>
+      <p><label><input type="checkbox" id="pause" /> Pause blocking on this site</label></p>
+      <p id="reload" class="muted" hidden>Reload the page to apply.</p>
+      <h2>Recent decisions</h2>
+      <ul id="decisions"></ul>
+      <p id="dns" hidden>
+        <span id="dns-status"></span>
+        <button type="button" id="dns-pause">Pause DNS 15 min</button>
+      </p>
+      <p><a href="options.html" id="options" target="_blank">Settings and log</a></p>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

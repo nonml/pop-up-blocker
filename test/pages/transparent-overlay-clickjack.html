@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Transparent overlay</title>
+  </head>
+  <body>
+    <h1>Transparent overlay over a fake play button</h1>
+    <p><b>Expected:</b> clicking "Play" hits an invisible full-page layer that opens an ad. PopBlock shows the prompt (category ad).</p>
+    <button id="play">Play video</button>
+    <div id="layer" style="position: fixed; inset: 0; z-index: 2147483647; opacity: 0; background: #fff"></div>
+    <script>
+      document.getElementById('layer').addEventListener('click', () => window.open('http://127.0.0.1:8081/landing.html', '_blank'));
+    </script>
+  </body>
+</html>

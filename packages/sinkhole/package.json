@@ -1,0 +1,34 @@
+{
+  "name": "@popblock/sinkhole",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "popblock-sinkhole": "./dist/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "dns-packet": "^5.6.1",
+    "@popblock/lists": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/dns-packet": "^5.6.5",
+    "selfsigned": "^5.5.0"
+  }
+}

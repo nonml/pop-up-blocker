@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hop</title>
+  </head>
+  <body>
+    <p id="t">hop</p>
+    <script>
+      const n = Number(new URLSearchParams(location.search).get('n') || 0);
+      const next = n % 2 === 1 ? 'http://localhost:8080' : 'http://127.0.0.1:8081';
+      document.getElementById('t').textContent = 'hop ' + n;
+      if (n < 5) setTimeout(() => location.replace(next + '/hop.html?n=' + (n + 1)), 300);
+      else document.body.append(' end of chain');
+    </script>
+  </body>
+</html>

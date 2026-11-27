@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PopBlock settings</title>
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main id="options">
+      <h1>PopBlock</h1>
+      <div role="tablist" aria-label="Sections" id="tabs">
+        <button role="tab" id="tab-log" aria-controls="panel-log" aria-selected="true">Log</button>
+        <button role="tab" id="tab-sites" aria-controls="panel-sites" aria-selected="false" tabindex="-1">Site rules</button>
+        <button role="tab" id="tab-domains" aria-controls="panel-domains" aria-selected="false" tabindex="-1">Domains</button>
+        <button role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">Settings</button>
+        <button role="tab" id="tab-sinkhole" aria-controls="panel-sinkhole" aria-selected="false" tabindex="-1">Sinkhole</button>
+        <button role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1">About</button>
+      </div>
+      <p id="message" role="status" class="muted"></p>
+
+      <section role="tabpanel" id="panel-log" aria-labelledby="tab-log">
+        <p>
+          <label>Category
+            <select id="log-category">
+              <option value="">All</option>
+              <option value="ad">Ad</option>
+              <option value="scam">Scam</option>
+              <option value="tabunder">Tab-under</option>
+              <option value="redirect">Redirect</option>
+              <option value="notification">Notification</option>
+              <option value="fullscreen">Fullscreen</option>
+            </select>
+          </label>
+          <button type="button" id="log-export">Export JSON</button>
+          <button type="button" id="log-clear" class="danger">Clear log</button>
+        </p>
+        <table>
+          <thead><tr><th>Time</th><th>Page</th><th>Target</th><th>Kind</th><th>Decision</th><th></th></tr></thead>
+          <tbody id="log-rows"></tbody>
+        </table>
+      </section>
+
+      <section role="tabpanel" id="panel-sites" aria-labelledby="tab-sites" hidden>
+        <p class="muted">Rules you made by answering prompts, giving feedback or pausing a site.</p>
+        <table>
+          <thead><tr><th>Site</th><th>Rule</th><th>From</th><th></th></tr></thead>
+          <tbody id="site-rows"></tbody>
+        </table>
+      </section>
+
+      <section role="tabpanel" id="panel-domains" aria-labelledby="tab-domains" hidden>
+        <p class="muted">One domain per line. Allowing a domain also covers its subdomains.</p>
+        <p><label>Always allow<br /><textarea id="domains-allow" rows="6" cols="40"></textarea></label></p>
+        <p><label>Always block<br /><textarea id="domains-deny" rows="6" cols="40"></textarea></label></p>
+        <p><button type="button" id="domains-save" class="primary">Save</button></p>
+      </section>
+
+      <section role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
+        <p><label><input type="checkbox" id="set-enabled" /> Pop-up detection on</label></p>
+        <p><label>Ask me from score <input type="number" id="set-threshold" min="0" max="200" /></label></p>
+        <p><label><input type="checkbox" id="set-notifications" /> Deny notification requests automatically</label></p>
+        <p><label><input type="checkbox" id="set-fullscreen" /> Exit unwanted fullscreen automatically</label></p>
+        <p><label>Keep the log for (days) <input type="number" id="set-retention" min="1" max="30" /></label></p>
+        <p><button type="button" id="settings-save" class="primary">Save</button></p>
+      </section>
+
+      <section role="tabpanel" id="panel-sinkhole" aria-labelledby="tab-sinkhole" hidden>
+        <p class="muted">Connects to the local DNS sinkhole on this computer. Nothing leaves it.</p>
+        <p><label><input type="checkbox" id="sink-enabled" /> Connect to the sinkhole</label></p>
+        <p><label>Port <input type="number" id="sink-port" min="1" max="65535" /></label></p>
+        <p><label>Token <input type="text" id="sink-token" autocomplete="off" spellcheck="false" size="40" /></label></p>
+        <p>
+          <button type="button" id="sink-save" class="primary">Save</button>
+          <button type="button" id="sink-test">Test connection</button>
+        </p>
+        <p id="sink-result" role="status"></p>
+      </section>
+
+      <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden>
+        <dl id="about"></dl>
+        <p>
+          <button type="button" id="lists-check">Check for list updates now</button>
+          <button type="button" id="lists-reload" hidden>Reload extension</button>
+        </p>
+        <p id="lists-result" role="status"></p>
+      </section>
+    </main>
+    <script src="options.js" type="module"></script>
+  </body>
+</html>

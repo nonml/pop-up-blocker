@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OAuth sign-in pop-up</title>
+  </head>
+  <body>
+    <h1>Sign in with GitHub</h1>
+    <p><b>Expected:</b> NO prompt. The click opens a known sign-in page, which PopBlock recognises as legitimate.</p>
+    <button id="login">Sign in</button>
+    <script>
+      document.getElementById('login').addEventListener('click', () => window.open('https://github.com/login/oauth/authorize?client_id=test', 'oauth', 'width=500,height=600'));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+ads1.halved.test
+ads2.halved.test
+ads3.halved.test
+ads4.halved.test
+ads5.halved.test
+ads6.halved.test
+ads7.halved.test
+ads8.halved.test
+ads9.halved.test

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pop-up flood</title>
+  </head>
+  <body>
+    <h1>Pop-up flood</h1>
+    <p><b>Expected:</b> ONE prompt for all ten windows ("10 pop-ups"). Block closes all ten together.</p>
+    <button id="go">Click for 10 pop-ups</button>
+    <script>
+      document.getElementById('go').addEventListener('click', () => {
+        for (let i = 0; i < 10; i++) window.open('http://127.0.0.1:8081/landing.html?i=' + i, '_blank');
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+# good domains list for tests
+ads.example-tracker.test
+metrics.example-tracker.test
+ad.news-site.test
+0-track.example.test
+doubleclick-like.test
+pixel.cdn-ads.test
+stats.shop-ads.test
+Mixed.Case.Example.test.
+xn--bcher-kva.example.test
+deep.sub.domain.example.test

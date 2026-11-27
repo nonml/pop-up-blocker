@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blocked by PopBlock</title>
+    <link rel="stylesheet" href="shared.css" />
+  </head>
+  <body>
+    <main id="blocked">
+      <h1 id="heading">Page blocked</h1>
+      <p id="reason">PopBlock blocked this page.</p>
+      <p>
+        <button type="button" id="back" class="primary">Go back</button>
+        <button type="button" id="allow" hidden>Allow this site…</button>
+      </p>
+      <section id="confirm" hidden role="alertdialog" aria-labelledby="confirm-text">
+        <p id="confirm-text"></p>
+        <button type="button" id="confirm-yes" class="danger">Yes, allow it</button>
+        <button type="button" id="confirm-no">Cancel</button>
+      </section>
+      <p id="error" role="alert" class="muted"></p>
+    </main>
+    <script src="blocked.js" type="module"></script>
+  </body>
+</html>

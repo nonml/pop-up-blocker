@@ -1,0 +1,10 @@
+{
+  "name": "@popblock/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser (MV3) extension for Microsoft Edge and Google Chrome. Runtime code is plain JavaScript with no build step; this workspace only holds tests.",
+  "scripts": {
+    "test": "vitest run --config vitest.config.js"
+  }
+}

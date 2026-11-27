@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hidden iframe opens a window</title>
+  </head>
+  <body>
+    <h1>Hidden cross-site iframe opens a window</h1>
+    <p><b>Expected:</b> an invisible iframe from another site opens a window with no click. PopBlock shows the prompt (category ad).</p>
+    <iframe src="http://127.0.0.1:8081/iframe-opener.html" style="width: 1px; height: 1px; border: 0" title="hidden"></iframe>
+  </body>
+</html>

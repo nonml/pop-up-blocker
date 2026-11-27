@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirect chain</title>
+  </head>
+  <body>
+    <h1>Redirect chain</h1>
+    <p><b>Expected:</b> this page bounces through several sites with no click. PopBlock shows the prompt (category redirect).</p>
+    <script>
+      setTimeout(() => location.replace('http://127.0.0.1:8081/hop.html?n=1'), 300);
+    </script>
+  </body>
+</html>

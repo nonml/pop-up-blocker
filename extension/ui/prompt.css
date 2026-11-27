@@ -1,0 +1,16 @@
+#reasons {
+  padding-left: 1.25rem;
+  margin: 0.5rem 0;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+kbd {
+  font: inherit;
+  opacity: 0.8;
+  margin-left: 0.25rem;
+}

@@ -1,0 +1,36 @@
+{
+  "name": "popblock",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Ad, pop-up and malicious-site blocker for Microsoft Edge and Google Chrome, with a local DNS sinkhole.",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "extension"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run build -w packages/lists && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build:extension": "npm run build -w packages/lists && node packages/lists/dist/cli.js update && node packages/lists/dist/cli.js build-dnr --out extension/rules && node packages/lists/dist/cli.js psl --out extension/lib/psl-data.js && node scripts/stamp-manifest.mjs",
+    "serve:test-pages": "node test/pages/server.mjs",
+    "e2e": "playwright test --config test/e2e/playwright.config.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.64.0",
+    "@types/node": "^26.6.4",
+    "eslint": "^10.12.0",
+    "globals": "^17.13.0",
+    "happy-dom": "^20.14.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.71.1",
+    "vitest": "^5.0.3"
+  }
+}

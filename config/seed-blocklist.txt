@@ -1,0 +1,14 @@
+# Fallback list used only when the first download fails during install, so the service can start.
+# The daily update replaces it. One domain per line.
+doubleclick.net
+googlesyndication.com
+googleadservices.com
+adnxs.com
+adsrvr.org
+criteo.com
+taboola.com
+outbrain.com
+popads.net
+propellerads.com
+exoclick.com
+trafficjunky.com

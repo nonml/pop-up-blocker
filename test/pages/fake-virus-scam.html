@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fake virus alert</title>
+  </head>
+  <body>
+    <h1 style="color: #b00020">Your computer is infected</h1>
+    <p><b>Expected:</b> PopBlock shows the prompt in its own window (category scam). Block sends this tab to the blocked page.</p>
+    <p>Virus detected. Do not close this window. Call Microsoft Support at +1 (888) 555-0199 immediately.</p>
+    <button id="go">Scan now</button>
+    <script>
+      window.addEventListener('beforeunload', (e) => {
+        e.preventDefault();
+        e.returnValue = '';
+      });
+      try {
+        if (navigator.keyboard) navigator.keyboard.lock(['Escape']);
+      } catch (e) {}
+      setTimeout(() => {
+        for (let i = 0; i < 3; i++) alert('Your computer is infected. Call support.');
+      }, 400);
+      document.getElementById('go').addEventListener('click', () => document.documentElement.requestFullscreen().catch(() => {}));
+    </script>
+  </body>
+</html>

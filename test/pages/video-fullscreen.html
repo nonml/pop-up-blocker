@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Video fullscreen</title>
+  </head>
+  <body>
+    <h1>Video fullscreen</h1>
+    <p><b>Expected:</b> NO exit and NO prompt. Fullscreen on a video you asked for is normal.</p>
+    <video id="v" width="320" height="180" controls></video><br />
+    <button id="fs">Fullscreen the video</button>
+    <script>
+      document.getElementById('fs').addEventListener('click', () => document.getElementById('v').requestFullscreen().catch(() => {}));
+    </script>
+  </body>
+</html>

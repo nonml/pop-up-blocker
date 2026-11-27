@@ -1,0 +1,33 @@
+#options {
+  max-width: 62rem;
+}
+
+[role='tablist'] {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+
+[role='tab'][aria-selected='true'] {
+  background: var(--accent);
+  color: #fff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+textarea {
+  width: 100%;
+  max-width: 28rem;
+}

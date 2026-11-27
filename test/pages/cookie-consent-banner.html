@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cookie banner</title>
+  </head>
+  <body>
+    <h1>Cookie consent banner</h1>
+    <p><b>Expected:</b> NO prompt. A full-page consent layer is normal.</p>
+    <div id="cookie-consent" class="cookie-banner" style="position: fixed; inset: 0; z-index: 99999; background: rgba(0, 0, 0, 0.7); color: #fff">
+      <div style="margin: 20vh auto; max-width: 30rem">
+        <p>We use cookies to improve your experience. Read our cookie policy and manage your privacy preferences.</p>
+        <button id="accept">Accept all</button>
+      </div>
+    </div>
+    <script>
+      document.getElementById('accept').addEventListener('click', () => document.getElementById('cookie-consent').remove());
+    </script>
+  </body>
+</html>

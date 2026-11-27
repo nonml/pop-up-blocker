@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tab-under</title>
+  </head>
+  <body>
+    <h1>Tab-under</h1>
+    <p><b>Expected:</b> a click opens a copy of this page in a new tab while this tab jumps to an ad. PopBlock shows the prompt (category tabunder) with "Restore original page".</p>
+    <button id="go">Read more</button>
+    <script>
+      document.getElementById('go').addEventListener('click', () => {
+        window.open(location.href, '_blank');
+        location.href = 'http://127.0.0.1:8081/landing.html';
+      });
+    </script>
+  </body>
+</html>

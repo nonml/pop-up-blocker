@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PopBlock: allow this pop-up?</title>
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="prompt.css" />
+  </head>
+  <body>
+    <main id="prompt" role="dialog" aria-modal="true" aria-labelledby="title" aria-describedby="reasons">
+      <h1 id="title">Checking…</h1>
+      <p id="summary" class="muted"></p>
+      <ul id="reasons"></ul>
+      <p id="live" class="muted" role="status" aria-live="polite"></p>
+      <p>
+        <label><input type="checkbox" id="remember" checked /> <span id="remember-label">Remember for this site</span></label>
+      </p>
+      <p class="actions">
+        <button type="button" id="block" class="primary">Block <kbd>B</kbd></button>
+        <button type="button" id="allow">Allow <kbd>A</kbd></button>
+        <button type="button" id="restore" hidden>Restore original page</button>
+      </p>
+      <p class="muted">Shortcuts: B block, A allow, R remember, Esc block.</p>
+    </main>
+    <script src="prompt.js" type="module"></script>
+  </body>
+</html>
